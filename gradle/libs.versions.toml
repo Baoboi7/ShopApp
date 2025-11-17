@@ -1,0 +1,35 @@
+
+# File: gradle/libs.versions.toml
+
+[versions]
+activity = "1.9.0"
+appcompat = "1.7.0"
+constraintlayout = "2.1.4"
+coreKtx = "1.13.1"
+espressoCore = "3.6.1"
+junit = "4.13.2"
+junitVersion = "1.2.1"
+kotlin = "1.9.0"
+material = "1.13.0"
+androidApplication = "8.5.1"
+# 1. THÊM PHIÊN BẢN CHO PLUGIN GOOGLE SERVICES
+google-gms-google-services = "4.4.2"
+
+
+[libraries]
+androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "androidApplication" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+# 2. KHAI BÁO PLUGIN GOOGLE SERVICES Ở ĐÂY
+google-gms-google-services = { id = "com.google.gms.google-services", version.ref = "google-gms-google-services" }
+

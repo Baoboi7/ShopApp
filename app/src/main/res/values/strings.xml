@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">ProjectPhoneBuy</string>
+
+
+    <string name="login_title">Đăng Nhập</string>
+    <string name="email_hint">Nhập Email của bạn</string>
+    <string name="password_hint">Nhập mật khẩu</string>
+    <string name="login_button_text">Đăng nhập</string>
+    <string name="switch_to_register_text">Chưa có tài khoản? Đăng ký ngay</string>
+
+    <string name="register_title">Đăng Ký</string>
+    <string name="password_hint_register">Nhập mật khẩu (tối thiểu 6 ký tự)</string>
+    <string name="register_button_text">Đăng ký</string>
+    <string name="switch_to_login_text">Đã có tài khoản? Đăng nhập</string>
+
+
+    <string name="info_required_error">Vui lòng nhập đầy đủ thông tin</string>
+    <string name="password_length_error">Mật khẩu phải có ít nhất 6 ký tự</string>
+    <string name="login_success">Đăng nhập thành công!</string>
+    <string name="login_failed">Đăng nhập thất bại. Vui lòng kiểm tra lại.</string>
+    <string name="register_success">Đăng ký thành công!</string>
+    <string name="register_failed">Đăng ký thất bại: %1$s</string>
+</resources>
