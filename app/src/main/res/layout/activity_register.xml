@@ -34,6 +34,31 @@
             android:textColor="@android:color/white"
             android:layout_marginBottom="48dp" />
 
+        <!-- === Ô NHẬP TÊN ĐÃ ĐƯỢC THÊM VÀO ĐÂY === -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:hint="Your Name"
+            app:boxBackgroundColor="#33FFFFFF"
+            app:boxStrokeColor="@color/white"
+            app:hintTextColor="@color/white"
+            android:textColorHint="@color/white"
+            app:boxCornerRadiusTopStart="16dp"
+            app:boxCornerRadiusTopEnd="16dp"
+            app:boxCornerRadiusBottomStart="16dp"
+            app:boxCornerRadiusBottomEnd="16dp"
+            android:layout_marginBottom="16dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPersonName"
+                android:textColor="@color/white" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+        <!-- === KẾT THÚC PHẦN THÊM MỚI === -->
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"

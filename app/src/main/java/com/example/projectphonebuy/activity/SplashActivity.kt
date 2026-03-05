@@ -21,13 +21,13 @@ class SplashActivity : AppCompatActivity() {
         listener = FirebaseAuth.AuthStateListener { firebaseAuth ->
 
             val user = firebaseAuth.currentUser
-             auth.removeAuthStateListener(listener!!)
+            auth.removeAuthStateListener(listener!!)
 
             if (user != null) {
-
+                // SỬA Ở ĐÂY: Chuyển đến ShoppingActivity thay vì MainActivity
                 navigateTo(MainActivity::class.java)
             } else {
-
+                // Nếu chưa đăng nhập, chuyển đến LoginActivity (giữ nguyên)
                 navigateTo(LoginActivity::class.java)
             }
         }

@@ -2,6 +2,7 @@ package com.example.projectphonebuy.fragment
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -19,16 +20,23 @@ import com.example.projectphonebuy.model.Category
 import com.example.projectphonebuy.model.Product
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
-// KHÔNG CẦN DÒNG IMPORT "IndicatorAttachListener" NỮA
 
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
+    private val productAdapter: ProductAdapter by lazy {
+        ProductAdapter(
+            products = emptyList(),
+            onClick = { product ->
+                val intent = Intent(activity, ProductDetailActivity::class.java).apply {
+                    putExtra("PRODUCT_DATA", product)
+                }
+                startActivity(intent)
+            }
+        )
+    }
 
-    private lateinit var productAdapter: ProductAdapter
-    private lateinit var categoryAdapter: CategoryAdapter
-    private lateinit var bannerAdapter: BannerAdapter
     private var allProducts = listOf<Product>()
     private val db = Firebase.firestore
 
@@ -42,6 +50,7 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         setupBannerSlider()
         setupCategoryRecyclerView()
         setupProductRecyclerView()
@@ -49,15 +58,9 @@ class HomeFragment : Fragment() {
     }
 
     private fun setupBannerSlider() {
-        val bannerImages = listOf(
-            R.drawable.banner1,
-            R.drawable.banner2,
-            R.drawable.banner3
-        )
-        bannerAdapter = BannerAdapter(bannerImages)
+        val bannerImages = listOf(R.drawable.banner1, R.drawable.banner2, R.drawable.banner3)
+        val bannerAdapter = BannerAdapter(bannerImages)
         binding.viewPagerBanner.adapter = bannerAdapter
-
-        // SỬA LẠI THÀNH DÒNG NÀY: Dùng setViewPager là cách đúng và đơn giản nhất
         binding.circleIndicator.setViewPager(binding.viewPagerBanner)
     }
 
@@ -71,11 +74,9 @@ class HomeFragment : Fragment() {
             Category("Vivo", R.drawable.ic_vivo),
             Category("Realme", R.drawable.ic_realme)
         )
-
-        categoryAdapter = CategoryAdapter(categoryList) { selectedCategory ->
+        val categoryAdapter = CategoryAdapter(categoryList) { selectedCategory ->
             filterProductsByCategory(selectedCategory.name)
         }
-
         binding.rvCategory.apply {
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
             adapter = categoryAdapter
@@ -83,15 +84,9 @@ class HomeFragment : Fragment() {
     }
 
     private fun setupProductRecyclerView() {
-        productAdapter = ProductAdapter(emptyList()) { product ->
-            val intent = Intent(activity, ProductDetailActivity::class.java).apply {
-                putExtra("PRODUCT_DATA", product)
-            }
-            startActivity(intent)
-        }
         binding.rvProducts.apply {
             layoutManager = GridLayoutManager(context, 2)
-            adapter = productAdapter
+            adapter = this@HomeFragment.productAdapter
             isNestedScrollingEnabled = false
         }
     }
@@ -100,15 +95,23 @@ class HomeFragment : Fragment() {
         binding.progressBar.visibility = View.VISIBLE
         db.collection("products").get()
             .addOnSuccessListener { result ->
-                allProducts = result.documents.mapNotNull { document ->
-                    document.toObject(Product::class.java)?.apply { id = document.id }
-                }
-                filterProductsByCategory("Tất cả")
                 binding.progressBar.visibility = View.GONE
+                val products = result.documents.mapNotNull { document ->
+                    try {
+                        document.toObject(Product::class.java)?.apply { id = document.id }
+                    } catch (e: Exception) {
+                        Log.e("HomeFragment", "Lỗi khi chuyển đổi document ${document.id}: ", e)
+                        null
+                    }
+                }
+                allProducts = products
+                Log.d("HomeFragment", "Tải và xử lý thành công ${allProducts.size} sản phẩm.")
+                filterProductsByCategory("Tất cả")
             }
             .addOnFailureListener { exception ->
                 binding.progressBar.visibility = View.GONE
-                Toast.makeText(context, "Lỗi: ${exception.message}", Toast.LENGTH_SHORT).show()
+                Log.e("HomeFragment", "Lỗi tải dữ liệu Firestore: ", exception)
+                Toast.makeText(context, "Lỗi tải dữ liệu, vui lòng thử lại.", Toast.LENGTH_SHORT).show()
             }
     }
 
@@ -116,10 +119,15 @@ class HomeFragment : Fragment() {
         val filteredList = if (categoryName == "Tất cả") {
             allProducts
         } else {
-            allProducts.filter { it.category.equals(categoryName, ignoreCase = true) }
+            allProducts.filter { product ->
+                // Sửa "category" thành "brand"
+                product.category.equals(categoryName, ignoreCase = true)
+            }
         }
         productAdapter.updateProducts(filteredList)
+        Log.d("HomeFragment", "Đã lọc theo '$categoryName'. Tìm thấy: ${filteredList.size} sản phẩm.")
     }
+
 
     override fun onDestroyView() {
         super.onDestroyView()

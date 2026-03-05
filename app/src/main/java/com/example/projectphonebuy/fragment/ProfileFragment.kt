@@ -1,5 +1,4 @@
 package com.example.projectphonebuy.fragment
-import androidx.fragment.app.Fragment
 
 import android.content.Intent
 import android.os.Bundle
@@ -9,13 +8,15 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController // THÊM DÒNG NÀY
 import com.example.projectphonebuy.R
 import com.example.projectphonebuy.activity.LoginActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.ktx.Firebase
 
-class ProfileFragment: Fragment() {
+class ProfileFragment : Fragment() {
 
     private lateinit var auth: FirebaseAuth
 
@@ -23,7 +24,6 @@ class ProfileFragment: Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-
         return inflater.inflate(R.layout.fragment_profile, container, false)
     }
 
@@ -46,23 +46,21 @@ class ProfileFragment: Fragment() {
             tvUserName.text = name ?: "Người dùng"
             tvUserEmail.text = currentUser.email
         } else {
-
             goToLoginActivity()
         }
     }
 
     private fun setupClickListeners(view: View) {
-
         val profileHeader = view.findViewById<LinearLayout>(R.id.profile_header)
         profileHeader.setOnClickListener {
             showToast("Chuyển đến trang Chỉnh sửa hồ sơ")
-
         }
 
-
+        // SỬA Ở ĐÂY: Thay đổi hành động của nút "Xem tất cả"
         val viewAllOrders = view.findViewById<TextView>(R.id.tv_view_all_orders)
         viewAllOrders.setOnClickListener {
-            showToast("Xem tất cả đơn hàng")
+            // Chuyển từ hiển thị Toast sang điều hướng đến màn hình OrderFragment
+            findNavController().navigate(R.id.action_profileFragment_to_orderFragment)
         }
 
         val orderStatusShipping = view.findViewById<TextView>(R.id.order_status_shipping)
@@ -79,7 +77,6 @@ class ProfileFragment: Fragment() {
         orderStatusCancelled.setOnClickListener {
             showToast("Xem đơn hàng đã hủy")
         }
-
 
         val menuWallet = view.findViewById<LinearLayout>(R.id.menu_wallet)
         menuWallet.setOnClickListener {
@@ -101,7 +98,6 @@ class ProfileFragment: Fragment() {
             showToast("Quản lý địa chỉ")
         }
 
-
         val menuHelpCenter = view.findViewById<LinearLayout>(R.id.menu_help_center)
         menuHelpCenter.setOnClickListener {
             showToast("Mở trung tâm trợ giúp")
@@ -112,27 +108,21 @@ class ProfileFragment: Fragment() {
             showToast("Mở giới thiệu ứng dụng")
         }
 
-
         val menuLogout = view.findViewById<LinearLayout>(R.id.menu_logout)
         menuLogout.setOnClickListener {
-
             auth.signOut()
             showToast("Đã đăng xuất")
-
             goToLoginActivity()
         }
     }
-
 
     private fun showToast(message: String) {
         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
     }
 
-
     private fun goToLoginActivity() {
         activity?.let {
             val intent = Intent(it, LoginActivity::class.java)
-
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
             it.finish()

@@ -12,7 +12,20 @@
           "package_name": "com.example.projectphonebuy"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "666634420841-u0jko7767s44qmbtuj6655oee8o1n5fg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.projectphonebuy",
+            "certificate_hash": "9d1da619c05f5b8290fd95044ab3f840a1432e72"
+          }
+        },
+        {
+          "client_id": "666634420841-061j9fchsk79qin4ep2g37pt81succ0k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyC99eqqHFCLfMAaS0oqu-lDrEt1crB0Jvg"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "666634420841-061j9fchsk79qin4ep2g37pt81succ0k.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

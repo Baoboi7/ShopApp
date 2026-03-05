@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">ProjectPhoneBuy</string>
-
-
+    <string name="total_price_format">Tổng: %s đ</string>
+    <string name="product_price_format">%s đ</string>
     <string name="login_title">Đăng Nhập</string>
     <string name="email_hint">Nhập Email của bạn</string>
     <string name="password_hint">Nhập mật khẩu</string>
@@ -14,10 +14,17 @@
     <string name="switch_to_login_text">Đã có tài khoản? Đăng nhập</string>
 
 
+    <string name="product_image_description">Product Image</string>
+    <string name="edit_button_description">Edit Product</string>
+    <string name="delete_button_description">Delete Product</string>
+
+    <string name="default_web_client_id" translatable="false">666634420841-061j9fchsk79qin4ep2g37pt81succ0k.apps.googleusercontent.com</string>
     <string name="info_required_error">Vui lòng nhập đầy đủ thông tin</string>
     <string name="password_length_error">Mật khẩu phải có ít nhất 6 ký tự</string>
     <string name="login_success">Đăng nhập thành công!</string>
     <string name="login_failed">Đăng nhập thất bại. Vui lòng kiểm tra lại.</string>
     <string name="register_success">Đăng ký thành công!</string>
     <string name="register_failed">Đăng ký thất bại: %1$s</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

@@ -7,7 +7,7 @@
     android:background="@color/white"
     tools:context=".activity.ProductDetailActivity">
 
-    <!-- Thanh tiêu đề (Toolbar) -->
+    <!-- Thanh tiêu đề (Toolbar) - GIỮ NGUYÊN -->
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
@@ -23,44 +23,78 @@
             app:titleTextColor="@color/black" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- Nút MUA NGAY -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnBuyNow"
-        android:layout_width="0dp"
-        android:layout_height="60dp"
-        android:layout_margin="16dp"
-        android:backgroundTint="#D32F2F"
-        android:text="Mua ngay"
-        android:textAllCaps="true"
-        android:textColor="@color/white"
-        android:textSize="18sp"
-        app:cornerRadius="8dp"
+    <!-- ======================= BẮT ĐẦU PHẦN THAY ĐỔI ======================= -->
+
+    <!-- Cụm nút bấm ở cuối màn hình -->
+    <LinearLayout
+        android:id="@+id/bottom_button_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:background="@color/white"
+        android:elevation="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Nút Thêm vào giỏ hàng MỚI -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddToCart"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:text="Thêm vào giỏ"
+            android:textAllCaps="false"
+            android:textColor="#D32F2F"
+            app:strokeColor="#D32F2F"
+            android:textSize="16sp"/>
+
+        <!-- Nút Mua ngay (ID CŨ) được đặt vào đây -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBuyNow"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:backgroundTint="#D32F2F"
+            android:text="Mua ngay"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            app:cornerRadius="8dp" />
+
+    </LinearLayout>
+
+    <!-- Nút "Sửa sản phẩm" tạm thời ẩn đi. Bạn có thể hiện lại nếu cần -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnEditProduct"
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="0dp"
         android:layout_height="60dp"
-        android:text="Sửa sản phẩm (Admin)"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="8dp"
-        app:layout_constraintBottom_toTopOf="@id/btnBuyNow"
+        android:text="Sửa sản phẩm (Admin)"
+        android:visibility="gone"
+        tools:visibility="visible"
+        app:layout_constraintBottom_toTopOf="@id/bottom_button_container"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Khu vực nội dung có thể cuộn -->
+
+    <!-- Khu vực nội dung có thể cuộn - Đã cập nhật layout_constraintBottom_toTopOf -->
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
-        app:layout_constraintBottom_toTopOf="@id/btnBuyNow"
+        app:layout_constraintBottom_toTopOf="@id/bottom_button_container"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/appBarLayout">
 
+        <!-- Phần nội dung bên trong ScrollView giữ nguyên hoàn toàn -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -73,16 +107,13 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <!-- ViewPager để lướt ảnh lớn -->
                 <androidx.viewpager2.widget.ViewPager2
                     android:id="@+id/viewPagerImages"
                     android:layout_width="match_parent"
                     android:layout_height="300dp"
                     app:layout_constraintTop_toTopOf="parent" />
-
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- RecyclerView cho ảnh thumbnail (ảnh nhỏ) -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvThumbnails"
                 android:layout_width="0dp"
@@ -98,8 +129,6 @@
                 tools:itemCount="4"
                 tools:listitem="@layout/item_banner" />
 
-
-            <!-- Tên sản phẩm -->
             <TextView
                 android:id="@+id/tvNameDetail"
                 android:layout_width="0dp"
@@ -114,7 +143,6 @@
                 app:layout_constraintTop_toBottomOf="@id/rvThumbnails"
                 tools:text="iPhone 17 Pro Max 512GB" />
 
-            <!-- Các phần còn lại giữ nguyên... -->
             <TextView
                 android:id="@+id/tvPriceDetail"
                 android:layout_width="wrap_content"
@@ -160,7 +188,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Titan xanh" />
-
             </com.google.android.material.chip.ChipGroup>
 
             <View
@@ -197,8 +224,7 @@
                 app:layout_constraintStart_toStartOf="@id/tvNameDetail"
                 app:layout_constraintTop_toBottomOf="@id/tvSpecTitle"
                 tools:text="- Màn hình: LTPO Super Retina XDR OLED - 6.9 inch\n- Tần số quét: 120Hz\n- Chip: Apple A19 Pro\n- RAM: 8 GB\n- Camera: 48MP &amp; 12MP &amp; 12MP" />
-
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
-
+    <!-- ======================= KẾT THÚC PHẦN THAY ĐỔI ======================= -->
 </androidx.constraintlayout.widget.ConstraintLayout>

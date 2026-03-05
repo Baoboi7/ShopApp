@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tv_history_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp"
+    android:textSize="16sp"
+    android:textColor="@color/black"
+    android:drawableStart="@drawable/ic_history"
+    android:drawablePadding="16dp"
+    android:text="Lịch sử tìm kiếm"
+    android:gravity="center_vertical"
+    android:background="?attr/selectableItemBackground" />

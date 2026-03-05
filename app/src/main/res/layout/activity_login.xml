@@ -100,6 +100,7 @@
 
 
         <LinearLayout
+            android:id="@+id/ll_switch_to_register"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
@@ -120,6 +121,21 @@
                 android:textStyle="bold"
                 android:textSize="16sp"/>
         </LinearLayout>
+
+        <!-- NÚT ĐĂNG NHẬP GOOGLE ĐƯỢC THÊM VÀO ĐÂY -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_google_sign_in"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="16dp"
+            android:text="SIGN IN WITH GOOGLE "
+            android:textSize="18sp"
+            android:backgroundTint="#4CAF50"
+            android:textColor="@android:color/white"
+            app:cornerRadius="30dp"/>
+
+
+
     </LinearLayout>
 
 </RelativeLayout>

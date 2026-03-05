@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <!-- Fragment Trang chủ -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.projectphonebuy.fragment.HomeFragment"
+        android:label="fragment_home"
+        tools:layout="@layout/fragment_home" >
+        <action
+            android:id="@+id/action_homeFragment_to_productDetailFragment"
+            app:destination="@id/productDetailFragment" />
+    </fragment>
+
+    <!-- Fragment Tìm kiếm -->
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.example.projectphonebuy.fragment.SearchFragment"
+        android:label="fragment_search"
+        tools:layout="@layout/fragment_search" />
+
+    <!-- Fragment Giỏ hàng -->
+    <fragment
+        android:id="@+id/cartFragment"
+        android:name="com.example.projectphonebuy.fragment.CartFragment"
+        android:label="fragment_cart"
+        tools:layout="@layout/fragment_cart">
+
+        <action
+            android:id="@+id/action_cartFragment_to_billingFragment"
+            app:destination="@id/billingFragment" />
+        <argument
+            android:name="totalPrice"
+            app:argType="float" />
+    </fragment>
+
+    <!-- Fragment Tài khoản -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.projectphonebuy.fragment.ProfileFragment"
+        android:label="fragment_profile"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_orderFragment"
+            app:destination="@id/orderFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/productDetailFragment"
+        android:name="com.example.projectphonebuy.fragment.ProductDetailFragment"
+        android:label="ProductDetailFragment"
+        tools:layout="@layout/activity_product_detail">
+        <argument
+            android:name="product"
+            app:argType="com.example.projectphonebuy.model.Product" />
+        <!-- Action "Mua ngay" từ Chi tiết SP -> Thanh toán -->
+        <action
+            android:id="@+id/action_productDetailFragment_to_billingFragment"
+            app:destination="@id/billingFragment" />
+    </fragment>
+
+    <!-- Fragment Thanh toán (ĐƯỢC CẬP NHẬT) -->
+    <fragment
+        android:id="@+id/billingFragment"
+        android:name="com.example.projectphonebuy.fragment.BillingFragment"
+        android:label="BillingFragment"
+        tools:layout="@layout/fragment_billing">
+
+        <!-- Argument cũ, dùng khi thanh toán từ giỏ hàng -->
+        <argument
+            android:name="totalPrice"
+            app:argType="float" />
+
+        <!-- ARGUMENT MỚI CHO "MUA NGAY" -->
+        <argument
+            android:name="productToBuy"
+            app:argType="com.example.projectphonebuy.model.CartProduct"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
+        <action
+            android:id="@+id/action_billingFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Fragment Lịch sử đơn hàng -->
+    <fragment
+        android:id="@+id/orderFragment"
+        android:name="com.example.projectphonebuy.fragment.OrderFragment"
+        android:label="fragment_order"
+        tools:layout="@layout/fragment_order" >
+        <!-- THAY ĐỔI 1: Thêm action để đi đến chi tiết đơn hàng -->
+        <action
+            android:id="@+id/action_orderFragment_to_orderDetailFragment"
+            app:destination="@id/orderDetailFragment" />
+    </fragment>
+
+    <!-- THAY ĐỔI 2: Thêm fragment mới cho chi tiết đơn hàng -->
+    <fragment
+        android:id="@+id/orderDetailFragment"
+        android:name="com.example.projectphonebuy.fragment.OrderDetailFragment"
+        android:label="fragment_order_detail"
+        tools:layout="@layout/fragment_order_detail" >
+        <!-- Argument để nhận dữ liệu đơn hàng được gửi sang -->
+        <argument
+            android:name="order"
+            app:argType="com.example.projectphonebuy.model.Order" />
+    </fragment>
+
+</navigation>

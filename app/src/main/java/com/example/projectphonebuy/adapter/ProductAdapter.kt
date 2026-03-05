@@ -13,7 +13,6 @@ class ProductAdapter(private var products: List<Product>, private val onClick: (
 
     inner class ProductViewHolder(val binding: ItemProductBinding) : RecyclerView.ViewHolder(binding.root)
 
-    // Hàm này để cập nhật danh sách sản phẩm từ Fragment
     fun updateProducts(newProducts: List<Product>) {
         this.products = newProducts
         notifyDataSetChanged()
@@ -25,29 +24,22 @@ class ProductAdapter(private var products: List<Product>, private val onClick: (
     }
 
     override fun onBindViewHolder(holder: ProductViewHolder, position: Int) {
-        // Sử dụng "products" thay vì "productList" không tồn tại
         val product = products[position]
 
-        // Gán tên sản phẩm
         holder.binding.tvProductName.text = product.name
 
-        // Load ảnh đầu tiên trong danh sách ảnh
         if (product.images.isNotEmpty()) {
             Glide.with(holder.itemView.context)
                 .load(product.images[0])
+                .centerCrop()
                 .into(holder.binding.imgProduct)
         }
 
-        // --- ĐỊNH DẠNG LẠI GIÁ TIỀN ---
-        // 1. Tạo một đối tượng định dạng số
         val formatter = DecimalFormat("#,###")
-        // 2. Định dạng giá trị price (kiểu Double)
         val formattedPrice = formatter.format(product.price)
-        // 3. Gán chuỗi đã định dạng vào TextView
         holder.binding.tvProductPrice.text = "$formattedPrice đ"
         // ---------------------------------
 
-        // Xử lý sự kiện click, sử dụng "onClick" đã khai báo
         holder.itemView.setOnClickListener {
             onClick(product)
         }

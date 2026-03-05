@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- MÀU CHỦ ĐẠO MỚI (HỒNG) -->
+    <color name="colorPrimary">#FF69B4</color> <!-- HotPink - Màu hồng chính cho toàn bộ ứng dụng -->
+
+    <!-- CÁC MÀU GỐC -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="red">#E53935</color>
@@ -8,7 +12,17 @@
     <color name="purple_700">#FF3700B3</color>
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
+    <color name="image_placeholder">#E0E0E0</color>
+    <color name="g_gray700">#616161</color>
+    <color name="g_blue">#1976D2</color>
+    <color name="g_red">#E53935</color>
 
-
-
+    <!-- BẢNG MÀU HỒNG PASTEL CỦA BẠN -->
+    <color name="pink_primary">#FF69B4</color>      <!-- Hồng đậm cho button, điểm nhấn -->
+    <color name="pink_light">#FFE4E1</color>        <!-- Hồng rất nhạt cho viền -->
+    <color name="pink_background">#FFF5F7</color>   <!-- Hồng siêu nhạt làm màu nền chính -->
+    <color name="text_primary_dark">#333333</color> <!-- Màu chữ chính (gần như đen) -->
+    <color name="text_secondary_dark">#888888</color><!-- Màu chữ phụ, hint -->
+    <color name="card_background">#FFFFFF</color>     <!-- Màu nền cho các thẻ Card -->
+    <color name="divider_color">#F0F0F0</color>      <!-- Màu đường kẻ phân cách -->
 </resources>

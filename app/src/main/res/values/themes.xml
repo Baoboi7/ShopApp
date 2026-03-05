@@ -106,4 +106,13 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="ShapeAppearance.Material3.Corner.Large.Top" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">16dp</item>
+        <item name="cornerSizeTopRight">16dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+
 </resources>

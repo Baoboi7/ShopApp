@@ -18,12 +18,12 @@
         android:orientation="vertical"
         android:padding="8dp">
 
-
+        <!-- THAY ĐỔI NẰM Ở ĐÂY -->
         <ImageView
             android:id="@+id/imgProduct"
             android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:scaleType="centerInside"
+            android:layout_height="180dp"
+            android:scaleType="fitCenter"
             android:src="@drawable/ic_phone"
             android:contentDescription="@string/app_name" />
 
@@ -58,8 +58,6 @@
             android:layout_marginTop="4dp"
             android:textSize="15sp" />
 
-
     </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>
-

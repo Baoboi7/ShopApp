@@ -3,6 +3,10 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
 
     <application
         android:allowBackup="true"
@@ -14,31 +18,30 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ProjectPhoneBuy"
         tools:targetApi="31">
-        <activity
-            android:name=".activity.EditProductActivity"
-            android:exported="false" />
+
         <activity
             android:name=".activity.SplashActivity"
             android:exported="true"
             android:theme="@style/Theme.ProjectPhoneBuy.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".activity.LoginActivity"
-            android:exported="false" />
-        <activity
-            android:name=".activity.RegisterActivity"
-            android:exported="false" />
+
         <activity
             android:name=".activity.MainActivity"
-            android:exported="false" />
-        <activity
-            android:name=".activity.ProductDetailActivity"
-            android:exported="false" />
+            android:exported="true"
+            android:launchMode="singleTop" />
+
+        <activity android:name=".activity.DashboardActivity" android:exported="false" />
+        <activity android:name=".activity.AddProductActivity" android:exported="false" />
+        <activity android:name=".activity.EditProductActivity" android:exported="false" />
+        <activity android:name=".activity.ProductDetailActivity" android:exported="false" />
+        <activity android:name=".activity.LoginActivity" android:exported="false" />
+        <activity android:name=".activity.RegisterActivity" android:exported="false" />
+        <activity android:name=".activity.BillingActivity" android:exported="false" />
+
     </application>
 
 </manifest>
